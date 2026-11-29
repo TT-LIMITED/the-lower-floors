@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next"
 import { Inter, Oswald } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
+import { SpeedInsights } from "@vercel/speed-insights/next"
 import "./globals.css"
 
 const inter = Inter({ variable: "--font-inter", subsets: ["latin", "cyrillic"] })
@@ -21,6 +22,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col font-sans">
         {children}
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   )
