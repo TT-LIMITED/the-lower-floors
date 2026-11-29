@@ -1,1 +1,1 @@
-export const siteUrl = "https://yba-guide.vercel.app"
+export const siteUrl = "https://tt-limited.github.io/yba-site/"
