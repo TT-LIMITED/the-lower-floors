@@ -4,7 +4,7 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden border-b border-border">
       <Image
-        src="/images/hero.png"
+        src="/yba-site/images/hero.png"
         alt=""
         fill
         priority
