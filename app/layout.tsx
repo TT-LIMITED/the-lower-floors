@@ -17,22 +17,22 @@ export const metadata: Metadata = {
   title,
   description,
   keywords: ["YBA", "Your Bizarre Adventure", "Roblox", "стенды", "тир-лист", "гайд", "ЮБА"],
-  alternates: { canonical: "/" },
+  alternates: { canonical: siteUrl },
   robots: { index: true, follow: true },
   openGraph: {
     type: "website",
     locale: "ru_RU",
-    url: "/",
+    url: siteUrl,
     siteName: "YBA Гайд",
     title,
     description,
-    images: [{ url: "/images/hero.png", alt: "YBA Гайд" }],
+    images: [{ url: "images/hero.png", alt: "YBA Гайд" }],
   },
   twitter: {
     card: "summary_large_image",
     title,
     description,
-    images: ["/images/hero.png"],
+    images: ["images/hero.png"],
   },
 }
 
