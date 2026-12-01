@@ -128,7 +128,7 @@
       languageWrap.classList.remove("open");
       languageTrigger.setAttribute("aria-expanded", "false");
     }
-    function setLanguage(code) {
+    function setLanguage(code, persist = true) {
       const t = translations[code] || translations.ru;
       document.documentElement.lang = t.lang;
       document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
@@ -141,7 +141,23 @@
         const selected = option.dataset.lang === code;
         option.setAttribute("aria-selected", String(selected));
       });
-      try { localStorage.setItem("tlf-language", code); } catch (error) {}
+      if (persist) {
+        try { localStorage.setItem("tlf-language", code); } catch (error) {}
+      }
+    }
+    function detectBrowserLanguage() {
+      const preferences = Array.isArray(navigator.languages) && navigator.languages.length
+        ? navigator.languages
+        : [navigator.language || "ru"];
+      for (const preference of preferences) {
+        const locale = String(preference).toLowerCase().replace(/_/g, "-");
+        const exact = Object.keys(translations).find(code => code.toLowerCase() === locale);
+        if (exact) return exact;
+        const base = locale.split("-")[0];
+        if (base === "en") return "en-GB";
+        if (translations[base]) return base;
+      }
+      return "ru";
     }
     languageTrigger.addEventListener("click", () => {
       const opening = !languageWrap.classList.contains("open");
@@ -164,9 +180,10 @@
         languageTrigger.focus();
       }
     });
-    let savedLanguage = "ru";
-    try { savedLanguage = localStorage.getItem("tlf-language") || "ru"; } catch (error) {}
-    setLanguage(translations[savedLanguage] ? savedLanguage : "ru");
+    let savedLanguage = null;
+    try { savedLanguage = localStorage.getItem("tlf-language"); } catch (error) {}
+    const initialLanguage = translations[savedLanguage] ? savedLanguage : detectBrowserLanguage();
+    setLanguage(initialLanguage, false);
   </script>
 </body>
 </html>
