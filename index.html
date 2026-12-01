@@ -150,7 +150,7 @@
       nl: { lang: "nl", label: "Kies een taal", subtitle: "Een Roblox-ervaring die momenteel in ontwikkeling is.<br>Meer informatie volgt binnenkort.", status: "In ontwikkeling", description: "The Lower Floors — een Roblox-ervaring in ontwikkeling." },
       lb: { lang: "lb", label: "Sprooch auswielen", subtitle: "Eng Roblox-Erfarung, déi de Moment entwéckelt gëtt.<br>Méi Informatioune kommen geschwënn.", status: "An der Entwécklung", description: "The Lower Floors — eng Roblox-Erfarung an der Entwécklung." },
       de: { lang: "de", label: "Sprache auswählen", subtitle: "Ein Roblox-Erlebnis, das sich derzeit in Entwicklung befindet.<br>Weitere Informationen folgen in Kürze.", status: "In Entwicklung", description: "The Lower Floors — ein Roblox-Erlebnis in Entwicklung." },
-      no: { lang: "no", label: "Velg språk", subtitle: "En Roblox-opplevelse som for tiden er under utvikling.<br>Mer informasjon kommer snart.", status: "Under utvikling", description: "The Lower Floors — en Roblox-opplevelse under utvikling." },
+      no: { lang: "nb", label: "Velg språk", subtitle: "Et Roblox-spill som for tiden er under utvikling.<br>Mer informasjon kommer snart.", status: "Under utvikling", description: "The Lower Floors — et Roblox-spill som er under utvikling." },
       fi: { lang: "fi", label: "Valitse kieli", subtitle: "Roblox-kokemus on parhaillaan kehitteillä.<br>Lisätietoja julkaistaan pian.", status: "Kehitteillä", description: "The Lower Floors — Roblox-kokemus kehitteillä." },
       sv: { lang: "sv", label: "Välj språk", subtitle: "En Roblox-upplevelse som för närvarande är under utveckling.<br>Mer information kommer snart.", status: "Under utveckling", description: "The Lower Floors — en Roblox-upplevelse under utveckling." },
       el: { lang: "el", label: "Επιλογή γλώσσας", subtitle: "Μια εμπειρία Roblox που βρίσκεται αυτήν τη στιγμή υπό ανάπτυξη.<br>Περισσότερες πληροφορίες σύντομα.", status: "Υπό ανάπτυξη", description: "The Lower Floors — εμπειρία Roblox υπό ανάπτυξη." },
@@ -209,6 +209,7 @@
         if (exact) return exact;
         const base = locale.split("-")[0];
         if (base === "en") return "en-GB";
+        if (base === "nb" || base === "nn" || base === "no") return "no";
         if (translations[base]) return base;
       }
       return "ru";
