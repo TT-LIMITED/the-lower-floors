@@ -42,6 +42,8 @@
     [dir="rtl"] .language-menu { right: auto; left: 0; }
     [dir="rtl"] .language-option { text-align: right; }
     main { width: min(760px, 100%); text-align: center; padding: clamp(32px, 8vw, 76px) 24px; border: 1px solid var(--ink); border-radius: 22px; background: rgba(28,52,74,.88); box-shadow: 0 24px 80px rgba(28,52,74,.28); }
+    @keyframes cardReveal { from { opacity: 0; transform: translateY(24px) scale(.985); filter: blur(7px); } to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); } }
+    main { animation: cardReveal 1s cubic-bezier(.22,1,.36,1) both; }
     @media (hover: hover) {
       main { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
       main:hover { transform: translateY(-3px); box-shadow: 0 30px 88px rgba(0,0,0,.22); border-color: rgba(244,240,232,.82); }
@@ -59,7 +61,7 @@
     .status { animation: titleReveal .8s cubic-bezier(.22,1,.36,1) .5s both; }
     footer { animation: titleReveal .8s cubic-bezier(.22,1,.36,1) .64s both; }
     @media (prefers-reduced-motion: reduce) {
-      .language-wrap, .mark, h1, .subtitle, .status, footer { animation: none !important; }
+      main, .language-wrap, .mark, h1, .subtitle, .status, footer { animation: none !important; }
     }
     .subtitle { margin: 22px auto 0; max-width: 470px; color: var(--ink); font-size: clamp(15px, 2.5vw, 18px); line-height: 1.7; }
     .status { display: inline-flex; align-items: center; gap: 9px; margin-top: 38px; padding: 10px 15px; border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
