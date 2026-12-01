@@ -101,6 +101,9 @@
       <button class="language-option" type="button" role="option" data-lang="nl">Nederlands</button>
       <button class="language-option" type="button" role="option" data-lang="lb">Lëtzebuergesch</button>
       <button class="language-option" type="button" role="option" data-lang="de">Deutsch</button>
+      <button class="language-option" type="button" role="option" data-lang="no">Norsk</button>
+      <button class="language-option" type="button" role="option" data-lang="fi">Suomi</button>
+      <button class="language-option" type="button" role="option" data-lang="sv">Svenska</button>
     </div>
   </div>
   <main>
@@ -127,13 +130,16 @@
       is: { lang: "is", label: "Veldu tungumál", subtitle: "Roblox-leikur í þróun.<br>Nánari upplýsingar birtast fljótlega.", status: "Í þróun", description: "The Lower Floors — Roblox-leikur í þróun." },
       nl: { lang: "nl", label: "Kies een taal", subtitle: "Een Roblox-ervaring die momenteel in ontwikkeling is.<br>Meer informatie volgt binnenkort.", status: "In ontwikkeling", description: "The Lower Floors — een Roblox-ervaring in ontwikkeling." },
       lb: { lang: "lb", label: "Sprooch auswielen", subtitle: "Eng Roblox-Erfarung, déi de Moment entwéckelt gëtt.<br>Méi Informatioune kommen geschwënn.", status: "An der Entwécklung", description: "The Lower Floors — eng Roblox-Erfarung an der Entwécklung." },
-      de: { lang: "de", label: "Sprache auswählen", subtitle: "Ein Roblox-Erlebnis, das sich derzeit in Entwicklung befindet.<br>Weitere Informationen folgen in Kürze.", status: "In Entwicklung", description: "The Lower Floors — ein Roblox-Erlebnis in Entwicklung." }
+      de: { lang: "de", label: "Sprache auswählen", subtitle: "Ein Roblox-Erlebnis, das sich derzeit in Entwicklung befindet.<br>Weitere Informationen folgen in Kürze.", status: "In Entwicklung", description: "The Lower Floors — ein Roblox-Erlebnis in Entwicklung." },
+      no: { lang: "no", label: "Velg språk", subtitle: "En Roblox-opplevelse som for tiden er under utvikling.<br>Mer informasjon kommer snart.", status: "Under utvikling", description: "The Lower Floors — en Roblox-opplevelse under utvikling." },
+      fi: { lang: "fi", label: "Valitse kieli", subtitle: "Roblox-kokemus on parhaillaan kehitteillä.<br>Lisätietoja julkaistaan pian.", status: "Kehitteillä", description: "The Lower Floors — Roblox-kokemus kehitteillä." },
+      sv: { lang: "sv", label: "Välj språk", subtitle: "En Roblox-upplevelse som för närvarande är under utveckling.<br>Mer information kommer snart.", status: "Under utveckling", description: "The Lower Floors — en Roblox-upplevelse under utveckling." }
     };
     const languageWrap = document.getElementById("language-wrap");
     const languageTrigger = document.getElementById("language-trigger");
     const languageMenu = document.getElementById("language-menu");
     const languageCurrent = document.getElementById("language-current");
-    const languageNames = { ru: "Русский", "en-GB": "English (UK)", fr: "Français", it: "Italiano", ar: "العربية", es: "Español", pt: "Português", zh: "简体中文", ja: "日本語", ko: "한국어", pl: "Polski", ga: "Gaeilge", is: "Íslenska", nl: "Nederlands", lb: "Lëtzebuergesch", de: "Deutsch" };
+    const languageNames = { ru: "Русский", "en-GB": "English (UK)", fr: "Français", it: "Italiano", ar: "العربية", es: "Español", pt: "Português", zh: "简体中文", ja: "日本語", ko: "한국어", pl: "Polski", ga: "Gaeilge", is: "Íslenska", nl: "Nederlands", lb: "Lëtzebuergesch", de: "Deutsch", no: "Norsk", fi: "Suomi", sv: "Svenska" };
     function closeLanguageMenu() {
       languageWrap.classList.remove("open");
       languageTrigger.setAttribute("aria-expanded", "false");
