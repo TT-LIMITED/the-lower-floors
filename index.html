@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,12 +7,16 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <meta name="description" content="The Lower Floors — a Roblox experience currently in development.">
+  <meta name="description" content="The Lower Floors — игра Roblox в разработке.">
   <title>The Lower Floors</title>
   <style>
     :root { color-scheme: dark; --page: #1C344A; --ink: #F4F0E8; font-family: "Manrope", Arial, Helvetica, sans-serif; background: var(--page); color: var(--ink); }
     * { box-sizing: border-box; }
     body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 28px; background: var(--page); }
+    .language-wrap { position: fixed; top: 20px; right: 20px; z-index: 2; }
+    .language-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    #language { appearance: none; max-width: min(220px, calc(100vw - 40px)); padding: 10px 36px 10px 14px; border: 1px solid var(--ink); border-radius: 999px; background: var(--page); color: var(--ink); font: 500 13px "Manrope", Arial, sans-serif; cursor: pointer; }
+    .language-wrap::after { content: "⌄"; position: absolute; right: 14px; top: 7px; color: var(--ink); pointer-events: none; }
     main { width: min(760px, 100%); text-align: center; padding: clamp(32px, 8vw, 76px) 24px; border: 1px solid var(--ink); background: rgba(28,52,74,.88); box-shadow: 0 24px 80px rgba(28,52,74,.28); }
     .mark { color: var(--ink); font-size: 13px; font-weight: 700; letter-spacing: .42em; margin: 0 0 26px; }
     h1 { margin: 0; font-family: "Space Grotesk", Arial, sans-serif; font-weight: 500; font-size: clamp(38px, 8vw, 72px); line-height: 1.02; letter-spacing: -.04em; }
@@ -20,15 +24,63 @@
     .status { display: inline-flex; align-items: center; gap: 9px; margin-top: 38px; padding: 10px 15px; border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
     footer { margin-top: 58px; color: var(--ink); font-size: 12px; letter-spacing: .08em; }
+    @media (max-width: 480px) { .language-wrap { top: 12px; right: 12px; } body { padding: 20px; } }
   </style>
 </head>
 <body>
+  <div class="language-wrap">
+    <label class="language-label" for="language" id="language-label">Выбрать язык</label>
+    <select id="language" aria-labelledby="language-label">
+      <option value="ru">Русский</option>
+      <option value="en-GB">English (UK)</option>
+      <option value="fr">Français</option>
+      <option value="it">Italiano</option>
+      <option value="ar">العربية</option>
+      <option value="es">Español</option>
+      <option value="pt">Português</option>
+      <option value="zh">简体中文</option>
+      <option value="ja">日本語</option>
+      <option value="ko">한국어</option>
+      <option value="pl">Polski</option>
+    </select>
+  </div>
   <main>
     <p class="mark">TLF</p>
-    <h1>The Lower Floors</h1>
-    <p class="subtitle">A Roblox experience currently in development.<br>More information coming soon.</p>
-    <div class="status"><span class="dot" aria-hidden="true"></span>In development</div>
+    <h1 id="heading">The Lower Floors</h1>
+    <p class="subtitle" id="subtitle">Игра Roblox находится в разработке.<br>Больше информации скоро появится.</p>
+    <div class="status"><span class="dot" aria-hidden="true"></span><span id="status">В разработке</span></div>
     <footer>THE LOWER FLOORS</footer>
   </main>
+  <script>
+    const translations = {
+      ru: { lang: "ru", label: "Выбрать язык", subtitle: "Игра Roblox находится в разработке.<br>Больше информации скоро появится.", status: "В разработке", description: "The Lower Floors — игра Roblox в разработке." },
+      "en-GB": { lang: "en-GB", label: "Choose language", subtitle: "A Roblox experience currently in development.<br>More information coming soon.", status: "In development", description: "The Lower Floors — a Roblox experience currently in development." },
+      fr: { lang: "fr", label: "Choisir la langue", subtitle: "Une expérience Roblox actuellement en développement.<br>Plus d’informations bientôt.", status: "En développement", description: "The Lower Floors — une expérience Roblox en développement." },
+      it: { lang: "it", label: "Scegli la lingua", subtitle: "Un’esperienza Roblox attualmente in fase di sviluppo.<br>Maggiori informazioni arriveranno presto.", status: "In sviluppo", description: "The Lower Floors — un’esperienza Roblox in fase di sviluppo." },
+      ar: { lang: "ar", label: "اختر اللغة", subtitle: "تجربة Roblox قيد التطوير حاليًا.<br>ستتوفر المزيد من المعلومات قريبًا.", status: "قيد التطوير", description: "The Lower Floors — تجربة Roblox قيد التطوير." },
+      es: { lang: "es", label: "Elegir idioma", subtitle: "Una experiencia de Roblox actualmente en desarrollo.<br>Próximamente habrá más información.", status: "En desarrollo", description: "The Lower Floors — una experiencia de Roblox en desarrollo." },
+      pt: { lang: "pt", label: "Escolher idioma", subtitle: "Uma experiência Roblox atualmente em desenvolvimento.<br>Mais informações em breve.", status: "Em desenvolvimento", description: "The Lower Floors — uma experiência Roblox em desenvolvimento." },
+      zh: { lang: "zh", label: "选择语言", subtitle: "一款正在开发中的 Roblox 体验。<br>更多信息即将公布。", status: "开发中", description: "The Lower Floors — 一款正在开发中的 Roblox 体验。" },
+      ja: { lang: "ja", label: "言語を選択", subtitle: "現在開発中の Roblox 体験です。<br>詳細は近日公開予定です。", status: "開発中", description: "The Lower Floors — 現在開発中の Roblox 体験です。" },
+      ko: { lang: "ko", label: "언어 선택", subtitle: "현재 개발 중인 Roblox 경험입니다.<br>자세한 정보는 곧 공개됩니다.", status: "개발 중", description: "The Lower Floors — 현재 개발 중인 Roblox 경험입니다." },
+      pl: { lang: "pl", label: "Wybierz język", subtitle: "Gra na platformie Roblox jest obecnie w trakcie tworzenia.<br>Więcej informacji już wkrótce.", status: "W trakcie tworzenia", description: "The Lower Floors — gra na platformie Roblox w trakcie tworzenia." }
+    };
+    const selector = document.getElementById("language");
+    function setLanguage(code) {
+      const t = translations[code] || translations.ru;
+      document.documentElement.lang = t.lang;
+      document.documentElement.dir = code === "ar" ? "rtl" : "ltr";
+      document.getElementById("language-label").textContent = t.label;
+      document.getElementById("subtitle").innerHTML = t.subtitle;
+      document.getElementById("status").textContent = t.status;
+      document.querySelector('meta[name="description"]').setAttribute("content", t.description);
+      selector.value = code;
+      try { localStorage.setItem("tlf-language", code); } catch (error) {}
+    }
+    selector.addEventListener("change", event => setLanguage(event.target.value));
+    let savedLanguage = "ru";
+    try { savedLanguage = localStorage.getItem("tlf-language") || "ru"; } catch (error) {}
+    setLanguage(translations[savedLanguage] ? savedLanguage : "ru");
+  </script>
 </body>
 </html>
