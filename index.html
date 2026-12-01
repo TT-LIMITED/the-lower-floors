@@ -15,8 +15,17 @@
     body { min-height: 100vh; margin: 0; display: grid; place-items: center; padding: 28px; background: var(--page); }
     .language-wrap { position: fixed; top: 20px; right: 20px; z-index: 2; }
     .language-label { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
-    #language { appearance: none; max-width: min(220px, calc(100vw - 40px)); padding: 10px 36px 10px 14px; border: 1px solid var(--ink); border-radius: 999px; background: var(--page); color: var(--ink); font: 500 13px "Manrope", Arial, sans-serif; cursor: pointer; }
-    .language-wrap::after { content: "⌄"; position: absolute; right: 14px; top: 7px; color: var(--ink); pointer-events: none; }
+    .language-trigger { display: flex; align-items: center; justify-content: space-between; gap: 18px; min-width: 174px; padding: 10px 14px; border: 1px solid var(--ink); border-radius: 999px; background: var(--page); color: var(--ink); font: 500 13px "Manrope", Arial, sans-serif; cursor: pointer; }
+    .language-chevron { display: inline-block; transition: transform .25s ease; }
+    .language-wrap.open .language-chevron { transform: rotate(180deg); }
+    .language-menu { position: absolute; top: calc(100% + 9px); right: 0; width: 100%; max-height: 132px; overflow-y: auto; overscroll-behavior: contain; padding: 5px; border: 1px solid var(--ink); border-radius: 15px; background: var(--page); box-shadow: 0 16px 36px rgba(0,0,0,.22); opacity: 0; visibility: hidden; transform: translateY(-8px) scaleY(.94); transform-origin: top; transition: opacity .2s ease, transform .2s ease, visibility .2s; scrollbar-width: thin; scrollbar-color: var(--ink) transparent; }
+    .language-wrap.open .language-menu { opacity: 1; visibility: visible; transform: translateY(0) scaleY(1); }
+    .language-option { display: block; width: 100%; padding: 10px 9px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); text-align: left; font: 500 13px "Manrope", Arial, sans-serif; cursor: pointer; }
+    .language-option:hover, .language-option[aria-selected="true"] { background: rgba(244,240,232,.13); }
+    .language-option:focus-visible, .language-trigger:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+    [dir="rtl"] .language-wrap { right: auto; left: 20px; }
+    [dir="rtl"] .language-menu { right: auto; left: 0; }
+    [dir="rtl"] .language-option { text-align: right; }
     main { width: min(760px, 100%); text-align: center; padding: clamp(32px, 8vw, 76px) 24px; border: 1px solid var(--ink); background: rgba(28,52,74,.88); box-shadow: 0 24px 80px rgba(28,52,74,.28); }
     .mark { color: var(--ink); font-size: 13px; font-weight: 700; letter-spacing: .42em; margin: 0 0 26px; }
     h1 { margin: 0; font-family: "Space Grotesk", Arial, sans-serif; font-weight: 500; font-size: clamp(38px, 8vw, 72px); line-height: 1.02; letter-spacing: -.04em; }
@@ -28,21 +37,24 @@
   </style>
 </head>
 <body>
-  <div class="language-wrap">
-    <label class="language-label" for="language" id="language-label">Выбрать язык</label>
-    <select id="language" aria-labelledby="language-label">
-      <option value="ru">Русский</option>
-      <option value="en-GB">English (UK)</option>
-      <option value="fr">Français</option>
-      <option value="it">Italiano</option>
-      <option value="ar">العربية</option>
-      <option value="es">Español</option>
-      <option value="pt">Português</option>
-      <option value="zh">简体中文</option>
-      <option value="ja">日本語</option>
-      <option value="ko">한국어</option>
-      <option value="pl">Polski</option>
-    </select>
+  <div class="language-wrap" id="language-wrap">
+    <span class="language-label" id="language-label">Выбрать язык</span>
+    <button class="language-trigger" id="language-trigger" type="button" aria-labelledby="language-label language-current" aria-expanded="false" aria-controls="language-menu">
+      <span id="language-current">Русский</span><span class="language-chevron" aria-hidden="true">⌄</span>
+    </button>
+    <div class="language-menu" id="language-menu" role="listbox" aria-label="Выбор языка">
+      <button class="language-option" type="button" role="option" data-lang="ru">Русский</button>
+      <button class="language-option" type="button" role="option" data-lang="en-GB">English (UK)</button>
+      <button class="language-option" type="button" role="option" data-lang="fr">Français</button>
+      <button class="language-option" type="button" role="option" data-lang="it">Italiano</button>
+      <button class="language-option" type="button" role="option" data-lang="ar">العربية</button>
+      <button class="language-option" type="button" role="option" data-lang="es">Español</button>
+      <button class="language-option" type="button" role="option" data-lang="pt">Português</button>
+      <button class="language-option" type="button" role="option" data-lang="zh">简体中文</button>
+      <button class="language-option" type="button" role="option" data-lang="ja">日本語</button>
+      <button class="language-option" type="button" role="option" data-lang="ko">한국어</button>
+      <button class="language-option" type="button" role="option" data-lang="pl">Polski</button>
+    </div>
   </div>
   <main>
     <p class="mark">TLF</p>
@@ -65,7 +77,15 @@
       ko: { lang: "ko", label: "언어 선택", subtitle: "현재 개발 중인 Roblox 경험입니다.<br>자세한 정보는 곧 공개됩니다.", status: "개발 중", description: "The Lower Floors — 현재 개발 중인 Roblox 경험입니다." },
       pl: { lang: "pl", label: "Wybierz język", subtitle: "Gra na platformie Roblox jest obecnie w trakcie tworzenia.<br>Więcej informacji już wkrótce.", status: "W trakcie tworzenia", description: "The Lower Floors — gra na platformie Roblox w trakcie tworzenia." }
     };
-    const selector = document.getElementById("language");
+    const languageWrap = document.getElementById("language-wrap");
+    const languageTrigger = document.getElementById("language-trigger");
+    const languageMenu = document.getElementById("language-menu");
+    const languageCurrent = document.getElementById("language-current");
+    const languageNames = { ru: "Русский", "en-GB": "English (UK)", fr: "Français", it: "Italiano", ar: "العربية", es: "Español", pt: "Português", zh: "简体中文", ja: "日本語", ko: "한국어", pl: "Polski" };
+    function closeLanguageMenu() {
+      languageWrap.classList.remove("open");
+      languageTrigger.setAttribute("aria-expanded", "false");
+    }
     function setLanguage(code) {
       const t = translations[code] || translations.ru;
       document.documentElement.lang = t.lang;
@@ -74,10 +94,34 @@
       document.getElementById("subtitle").innerHTML = t.subtitle;
       document.getElementById("status").textContent = t.status;
       document.querySelector('meta[name="description"]').setAttribute("content", t.description);
-      selector.value = code;
+      languageCurrent.textContent = languageNames[code] || languageNames.ru;
+      document.querySelectorAll(".language-option").forEach(option => {
+        const selected = option.dataset.lang === code;
+        option.setAttribute("aria-selected", String(selected));
+      });
       try { localStorage.setItem("tlf-language", code); } catch (error) {}
     }
-    selector.addEventListener("change", event => setLanguage(event.target.value));
+    languageTrigger.addEventListener("click", () => {
+      const opening = !languageWrap.classList.contains("open");
+      languageWrap.classList.toggle("open", opening);
+      languageTrigger.setAttribute("aria-expanded", String(opening));
+    });
+    languageMenu.addEventListener("click", event => {
+      const option = event.target.closest("[data-lang]");
+      if (!option) return;
+      setLanguage(option.dataset.lang);
+      closeLanguageMenu();
+      languageTrigger.focus();
+    });
+    document.addEventListener("click", event => {
+      if (!languageWrap.contains(event.target)) closeLanguageMenu();
+    });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") {
+        closeLanguageMenu();
+        languageTrigger.focus();
+      }
+    });
     let savedLanguage = "ru";
     try { savedLanguage = localStorage.getItem("tlf-language") || "ru"; } catch (error) {}
     setLanguage(translations[savedLanguage] ? savedLanguage : "ru");
