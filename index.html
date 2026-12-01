@@ -32,7 +32,15 @@
     h1 { margin: 0; font-family: "Space Grotesk", Arial, sans-serif; font-weight: 500; font-size: clamp(38px, 8vw, 72px); line-height: 1.02; letter-spacing: -.04em; }
     @keyframes titleReveal { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
     h1 { animation: titleReveal .9s cubic-bezier(.22,1,.36,1) both; }
-    @media (prefers-reduced-motion: reduce) { h1 { animation: none; } }
+    .language-wrap { animation: titleReveal .65s cubic-bezier(.22,1,.36,1) .08s both; }
+    .mark { animation: titleReveal .7s cubic-bezier(.22,1,.36,1) .12s both; }
+    h1 { animation-delay: .22s; }
+    .subtitle { animation: titleReveal .8s cubic-bezier(.22,1,.36,1) .36s both; }
+    .status { animation: titleReveal .8s cubic-bezier(.22,1,.36,1) .5s both; }
+    footer { animation: titleReveal .8s cubic-bezier(.22,1,.36,1) .64s both; }
+    @media (prefers-reduced-motion: reduce) {
+      .language-wrap, .mark, h1, .subtitle, .status, footer { animation: none !important; }
+    }
     .subtitle { margin: 22px auto 0; max-width: 470px; color: var(--ink); font-size: clamp(15px, 2.5vw, 18px); line-height: 1.7; }
     .status { display: inline-flex; align-items: center; gap: 9px; margin-top: 38px; padding: 10px 15px; border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
