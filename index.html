@@ -30,6 +30,9 @@
     main { width: min(760px, 100%); text-align: center; padding: clamp(32px, 8vw, 76px) 24px; border: 1px solid var(--ink); background: rgba(28,52,74,.88); box-shadow: 0 24px 80px rgba(28,52,74,.28); }
     .mark { color: var(--ink); font-size: 13px; font-weight: 700; letter-spacing: .42em; margin: 0 0 26px; }
     h1 { margin: 0; font-family: "Space Grotesk", Arial, sans-serif; font-weight: 500; font-size: clamp(38px, 8vw, 72px); line-height: 1.02; letter-spacing: -.04em; }
+    @keyframes titleReveal { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+    h1 { animation: titleReveal .9s cubic-bezier(.22,1,.36,1) both; }
+    @media (prefers-reduced-motion: reduce) { h1 { animation: none; } }
     .subtitle { margin: 22px auto 0; max-width: 470px; color: var(--ink); font-size: clamp(15px, 2.5vw, 18px); line-height: 1.7; }
     .status { display: inline-flex; align-items: center; gap: 9px; margin-top: 38px; padding: 10px 15px; border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
     .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ink); }
