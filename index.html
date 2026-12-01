@@ -96,6 +96,9 @@
       <button class="language-option" type="button" role="option" data-lang="ja">日本語</button>
       <button class="language-option" type="button" role="option" data-lang="ko">한국어</button>
       <button class="language-option" type="button" role="option" data-lang="pl">Polski</button>
+      <button class="language-option" type="button" role="option" data-lang="ga">Gaeilge</button>
+      <button class="language-option" type="button" role="option" data-lang="is">Íslenska</button>
+      <button class="language-option" type="button" role="option" data-lang="nl">Nederlands</button>
     </div>
   </div>
   <main>
@@ -117,13 +120,16 @@
       zh: { lang: "zh", label: "选择语言", subtitle: "一款正在开发中的 Roblox 体验。<br>更多信息即将公布。", status: "开发中", description: "The Lower Floors — 一款正在开发中的 Roblox 体验。" },
       ja: { lang: "ja", label: "言語を選択", subtitle: "現在開発中の Roblox 体験です。<br>詳細は近日公開予定です。", status: "開発中", description: "The Lower Floors — 現在開発中の Roblox 体験です。" },
       ko: { lang: "ko", label: "언어 선택", subtitle: "현재 개발 중인 Roblox 경험입니다.<br>자세한 정보는 곧 공개됩니다.", status: "개발 중", description: "The Lower Floors — 현재 개발 중인 Roblox 경험입니다." },
-      pl: { lang: "pl", label: "Wybierz język", subtitle: "Gra na platformie Roblox jest obecnie w trakcie tworzenia.<br>Więcej informacji już wkrótce.", status: "W trakcie tworzenia", description: "The Lower Floors — gra na platformie Roblox w trakcie tworzenia." }
+      pl: { lang: "pl", label: "Wybierz język", subtitle: "Gra na platformie Roblox jest obecnie w trakcie tworzenia.<br>Więcej informacji już wkrótce.", status: "W trakcie tworzenia", description: "The Lower Floors — gra na platformie Roblox w trakcie tworzenia." },
+      ga: { lang: "ga", label: "Roghnaigh teanga", subtitle: "Tá eispéireas Roblox á fhorbairt faoi láthair.<br>Beidh tuilleadh eolais ar fáil go luath.", status: "Á fhorbairt", description: "The Lower Floors — eispéireas Roblox atá á fhorbairt faoi láthair." },
+      is: { lang: "is", label: "Veldu tungumál", subtitle: "Roblox-leikur í þróun.<br>Nánari upplýsingar birtast fljótlega.", status: "Í þróun", description: "The Lower Floors — Roblox-leikur í þróun." },
+      nl: { lang: "nl", label: "Kies een taal", subtitle: "Een Roblox-ervaring die momenteel in ontwikkeling is.<br>Meer informatie volgt binnenkort.", status: "In ontwikkeling", description: "The Lower Floors — een Roblox-ervaring in ontwikkeling." }
     };
     const languageWrap = document.getElementById("language-wrap");
     const languageTrigger = document.getElementById("language-trigger");
     const languageMenu = document.getElementById("language-menu");
     const languageCurrent = document.getElementById("language-current");
-    const languageNames = { ru: "Русский", "en-GB": "English (UK)", fr: "Français", it: "Italiano", ar: "العربية", es: "Español", pt: "Português", zh: "简体中文", ja: "日本語", ko: "한국어", pl: "Polski" };
+    const languageNames = { ru: "Русский", "en-GB": "English (UK)", fr: "Français", it: "Italiano", ar: "العربية", es: "Español", pt: "Português", zh: "简体中文", ja: "日本語", ko: "한국어", pl: "Polski", ga: "Gaeilge", is: "Íslenska", nl: "Nederlands" };
     function closeLanguageMenu() {
       languageWrap.classList.remove("open");
       languageTrigger.setAttribute("aria-expanded", "false");
