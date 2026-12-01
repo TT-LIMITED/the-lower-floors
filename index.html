@@ -42,6 +42,12 @@
     [dir="rtl"] .language-menu { right: auto; left: 0; }
     [dir="rtl"] .language-option { text-align: right; }
     main { width: min(760px, 100%); text-align: center; padding: clamp(32px, 8vw, 76px) 24px; border: 1px solid var(--ink); border-radius: 22px; background: rgba(28,52,74,.88); box-shadow: 0 24px 80px rgba(28,52,74,.28); }
+    @media (hover: hover) {
+      main { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+      main:hover { transform: translateY(-3px); box-shadow: 0 30px 88px rgba(0,0,0,.22); border-color: rgba(244,240,232,.82); }
+      h1 { transition: text-shadow .25s ease; }
+      h1:hover { text-shadow: 0 0 22px rgba(244,240,232,.16); }
+    }
     .mark { color: var(--ink); font-size: 13px; font-weight: 700; letter-spacing: .42em; margin: 0 0 26px; }
     h1 { margin: 0; font-family: "Space Grotesk", Arial, sans-serif; font-weight: 500; font-size: clamp(38px, 8vw, 72px); line-height: 1.02; letter-spacing: -.04em; }
     @keyframes titleReveal { from { opacity: 0; transform: translateY(18px); filter: blur(6px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
@@ -57,6 +63,9 @@
     }
     .subtitle { margin: 22px auto 0; max-width: 470px; color: var(--ink); font-size: clamp(15px, 2.5vw, 18px); line-height: 1.7; }
     .status { display: inline-flex; align-items: center; gap: 9px; margin-top: 38px; padding: 10px 15px; border: 1px solid var(--ink); border-radius: 999px; color: var(--ink); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+    .status { transition: transform .22s ease, background .22s ease; }
+    @media (hover: hover) { .status:hover { transform: translateY(-2px); background: rgba(244,240,232,.07); } }
+    @media (prefers-reduced-motion: reduce) { main, .status, h1 { transition: none !important; } }
     @keyframes statusPulse { 0%, 100% { box-shadow: 0 0 0 0 rgba(244,240,232,0); border-color: var(--ink); } 50% { box-shadow: 0 0 0 5px rgba(244,240,232,.08); border-color: rgba(244,240,232,.72); } }
     @keyframes dotPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .48; transform: scale(.78); } }
     .status { animation: statusPulse 3s ease-in-out infinite; }
